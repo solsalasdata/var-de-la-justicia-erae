@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { useTeacherMode } from '../teacher'
 
 /** Respeta la preferencia del sistema de reducir el movimiento. */
 export function useReducedMotion() {
-  const teacher = useTeacherMode()
   const query = '(prefers-reduced-motion: reduce)'
   const [reduced, setReduced] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches)
   useEffect(() => {
@@ -12,7 +10,7 @@ export function useReducedMotion() {
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
   }, [])
-  return reduced || teacher
+  return reduced
 }
 
 let webglCache: boolean | null = null

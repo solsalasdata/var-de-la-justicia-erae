@@ -187,18 +187,6 @@
   overflow: auto;
 }
 
-:root[data-teacher] {
-  font-size: 112.5%;
-  scroll-behavior: auto;
-}
-
-:root[data-teacher] *,
-:root[data-teacher] *::before,
-:root[data-teacher] *::after {
-  animation: none !important;
-  transition: none !important;
-}
-
 @media print {
   .print-review-sheet body {
     background: white;
