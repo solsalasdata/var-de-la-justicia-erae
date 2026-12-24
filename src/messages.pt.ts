@@ -444,6 +444,9 @@ const messages = {
   "En el caso Mateo": "No caso Mateo",
   "Fechas de alto riesgo según el": "Datas de alto risco conforme o",
   "Reglamento (UE) 2026/1744": "Regulamento (UE) 2026/1744",
+  "De qué trata la monografía": "Do que trata a monografia",
+  "¿Cómo se cuestiona una conclusión cuyos fundamentos no pueden examinarse? La monografía estudia esa pregunta cuando un sistema de inteligencia artificial evalúa a una persona en un proceso penal, desde las garantías argentinas y con apoyo en el derecho comparado.": "Como contestar uma conclusão cujos fundamentos não podem ser examinados? A monografia estuda essa pergunta quando um sistema de inteligência artificial avalia uma pessoa em um processo penal, a partir das garantias argentinas e com apoio no direito comparado.",
+  "Sostiene que la supervisión humana formal no basta: lo que el sistema aporta a una decisión, y sus límites, deben poder revisarse y discutirse. Por eso propone el ERAE, un estándar que examina el resultado en tres planos, técnico, procesal y judicial, sin sustituir a quien juzga.": "Sustenta que a supervisão humana formal não basta: o que o sistema aporta a uma decisão, e seus limites, devem poder ser revisados e discutidos. Por isso propõe o ERAE, um padrão que examina o resultado em três planos, técnico, processual e judicial, sem substituir quem julga.",
 }
 
 export default messages

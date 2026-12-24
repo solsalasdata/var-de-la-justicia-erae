@@ -444,6 +444,9 @@ const messages = {
   "En el caso Mateo": "In Mateo’s case",
   "Fechas de alto riesgo según el": "High-risk dates as set by",
   "Reglamento (UE) 2026/1744": "Regulation (EU) 2026/1744",
+  "De qué trata la monografía": "What the monograph is about",
+  "¿Cómo se cuestiona una conclusión cuyos fundamentos no pueden examinarse? La monografía estudia esa pregunta cuando un sistema de inteligencia artificial evalúa a una persona en un proceso penal, desde las garantías argentinas y con apoyo en el derecho comparado.": "How do you challenge a conclusion when its grounds cannot be examined? The monograph studies that question where an artificial intelligence system assesses a person in criminal proceedings, starting from Argentine constitutional safeguards and drawing on comparative law.",
+  "Sostiene que la supervisión humana formal no basta: lo que el sistema aporta a una decisión, y sus límites, deben poder revisarse y discutirse. Por eso propone el ERAE, un estándar que examina el resultado en tres planos, técnico, procesal y judicial, sin sustituir a quien juzga.": "It argues that formal human oversight is not enough: what the system contributes to a decision, and its limits, must be open to review and debate. It therefore proposes ERAE, a standard that examines the result on three levels, technical, procedural, and judicial, without replacing the person who judges.",
 }
 
 export default messages
