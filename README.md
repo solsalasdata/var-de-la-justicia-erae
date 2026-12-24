@@ -24,7 +24,7 @@ El proyecto cruza **Derecho Penal** e **Inteligencia Artificial / Ciencia de Dat
 | `#caso` | **Caso Mateo** narrado minuto a minuto en la **Sala VAR Jurídica**, con marcador en vivo y controles para pausar, adelantar o ver todo: carátula del expediente (hipotético), alerta algorítmica, pedido de prisión preventiva, auditoría técnica que abre la caja negra (registro erróneo, variables proxy, falta de validación local; el 35 % del puntaje sale de un registro policial que no es de Mateo), **prueba de sustracción argumental** con interruptor real y extracto de la resolución judicial humana, fundada en el principio de inocencia y el derecho penal de acto. |
 | `#erae` | El **VAR Jurídico** en cinco pasos (informe IA → revisión técnica → procesal → judicial → decisión humana) y las tres dimensiones inseparables del **ERAE**. La mesa de revisión ofrece modo libre o guiado sobre el mismo checklist, con una ficha final que se puede imprimir o guardar en PDF desde el navegador. Un bloque sobre **IA y decisiones automatizadas** cruza el caso con la Ley 25.326 y el Reglamento europeo de IA. |
 | `#balanza` | Desglose interactivo del puntaje ficticio: quitá el dato erróneo, probá la sustracción y compará los escenarios. Los controles HTML funcionan con o sin 3D. |
-| `#autoras` | Autoría, colaboración interdisciplinaria y fallo oficial del Comité Evaluador. |
+| `#creditos` | Autoría, colaboración interdisciplinaria y fallo oficial del Comité Evaluador. |
 
 **Jurisprudencia y normativa:** *State v. Loomis* (2016), *Ewert v. Canada* (2018), BVerfG (2023), *R (Bridges) v. South Wales Police* (2020), *Glukhin v. Rusia* (2023), *SCHUFA* (TJUE, 2023), *Bayarri vs. Argentina* (Corte IDH, 2008); arts. 18, 19, 43 y 75 inc. 22 CN, Ley 25.326, CPPF y Ley 27.785. Como comparación, Reglamento (UE) 2024/1689 de IA (arts. 5, 14 y 86, y anexo III), con las fechas del Reglamento (UE) 2026/1744.
 
@@ -85,6 +85,6 @@ public/           favicon.svg · balon-bronce.svg (imagen del hero)
 ## Créditos
 
 - **Galilea Selena Churquina** — Autora de la monografía. Estudiante avanzada de Abogacía, Universidad Católica de Salta (UCASAL), Jujuy, Argentina · degalilea03@gmail.com
-- **Lic. Sol Brenda Salas** — Colaboración técnica en IA y Ciencia de Datos. Licenciada en Ciencia de Datos (UCASAL), especialista en Inteligencia Artificial, Visión por Computadora y auditoría algorítmica.
+- **Lic. Sol Brenda Salas** — Colaboración técnica en IA y Ciencia de Datos. Licenciada en Ciencia de Datos (UCASAL), especialista en Inteligencia Artificial, Visión por Computadora y auditoría algorítmica · sol.salas.data@gmail.com · [LinkedIn](https://www.linkedin.com/in/sol-salas-ds/)
 
 > El caso Mateo es hipotético y tiene fines académicos. El desglose del puntaje y la resolución del relato son ilustrativos.

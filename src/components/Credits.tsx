@@ -1,14 +1,22 @@
 import { useTranslation } from '../i18n'
 import TeacherPrompt from './TeacherPrompt'
-import { BrainCircuit, GraduationCap, Mail, MapPin, Trophy } from 'lucide-react'
+import { BrainCircuit, ExternalLink, GraduationCap, Mail, MapPin, Trophy } from 'lucide-react'
 import SectionHeader from './SectionHeader'
 
 const committee = ['José Ignacio Pastores', 'Adolfo Iriarte Yanicelli', 'Ana María Basualdo']
 
-export default function Authors() {
+// Con `photo` muestra la foto; sin ella, las iniciales.
+function Portrait({ initials, photo }: { initials: string; photo?: string }) {
+  const frame = 'h-20 w-20 shrink-0 rounded-full border border-slate-700 sm:h-24 sm:w-24'
+  return photo
+    ? <img src={photo} alt="" width={96} height={96} loading="lazy" className={`${frame} object-cover`} />
+    : <span aria-hidden className={`${frame} grid place-items-center bg-mist font-serif text-2xl font-semibold text-ink`}>{initials}</span>
+}
+
+export default function Credits() {
   const t = useTranslation()
   return (
-    <section id="autoras" className="relative border-t border-slate-800/60 py-24">
+    <section id="creditos" className="relative border-t border-slate-800/60 py-24">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeader
           chapter={t("Ficha técnica")}
@@ -27,8 +35,13 @@ export default function Authors() {
 
         <div className="grid gap-6 md:grid-cols-2">
           <article className="card relative overflow-hidden p-6 sm:p-8">
-            <h3 className="font-serif text-3xl font-semibold text-ink">Galilea Selena Churquina</h3>
-            <p className="mt-1 text-sm font-semibold text-pitch-deep">{t("Autora de la monografía")}</p>
+            <div className="flex items-center gap-4 sm:gap-5">
+              <Portrait initials="GC" />
+              <div className="min-w-0">
+                <h3 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">Galilea Selena Churquina</h3>
+                <p className="mt-1 text-sm font-semibold text-pitch-deep">{t("Autora de la monografía")}</p>
+              </div>
+            </div>
             <ul className="mt-5 space-y-2.5 text-sm text-slate-300">
               <li className="flex gap-2.5">
                 <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
@@ -48,8 +61,13 @@ export default function Authors() {
           </article>
 
           <article className="card relative overflow-hidden p-6 sm:p-8">
-            <h3 className="font-serif text-3xl font-semibold text-ink">Lic. Sol Brenda Salas</h3>
-            <p className="mt-1 text-sm font-semibold text-var-soft">{t("Colaboración técnica en IA y Ciencia de Datos")}</p>
+            <div className="flex items-center gap-4 sm:gap-5">
+              <Portrait initials="SS" photo="/sol-salas.jpg" />
+              <div className="min-w-0">
+                <h3 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">Lic. Sol Brenda Salas</h3>
+                <p className="mt-1 text-sm font-semibold text-var-soft">{t("Colaboración técnica en IA y Ciencia de Datos")}</p>
+              </div>
+            </div>
             <ul className="mt-5 space-y-2.5 text-sm text-slate-300">
               <li className="flex gap-2.5">
                 <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
@@ -58,6 +76,18 @@ export default function Authors() {
               <li className="flex gap-2.5">
                 <BrainCircuit className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
                 {t("Especialista en Inteligencia Artificial, Visión por Computadora y auditoría algorítmica")}
+              </li>
+              <li className="flex gap-2.5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+                <a href="mailto:sol.salas.data@gmail.com" className="font-mono text-pitch-deep hover:underline">
+                  sol.salas.data@gmail.com
+                </a>
+              </li>
+              <li className="flex gap-2.5">
+                <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+                <a href="https://www.linkedin.com/in/sol-salas-ds/" className="font-semibold text-pitch-deep underline underline-offset-4">
+                  LinkedIn
+                </a>
               </li>
             </ul>
             <p className="mt-5 border-l-2 border-var/60 pl-4 font-serif text-sm italic leading-relaxed text-slate-400">
@@ -95,7 +125,7 @@ export default function Authors() {
           </div>
         </article>
       </div>
-      <TeacherPrompt section="autoras" />
+      <TeacherPrompt section="creditos" />
     </section>
   )
 }
