@@ -38,7 +38,7 @@ const prompts = {
     en: ['What is the difference between an incorrect record and a proxy variable?', 'Choose two terms and explain how they appear in Mateo’s case without reading the definitions aloud.'],
     pt: ["Qual é a diferença entre um registro incorreto e uma variável proxy?","Escolham dois termos e expliquem como aparecem no caso de Mateo, sem ler as definições em voz alta."],
   },
-  autoras: {
+  creditos: {
     es: ['¿Qué preguntas haría una persona especializada en derecho y qué preguntas haría una especialista en datos?', 'Armen una lista conjunta de la información que ambos perfiles necesitarían para revisar el informe.'],
     en: ['What would a legal specialist ask? What would a data specialist ask?', 'Together, list the information both specialists would need to review the report.'],
     pt: ['O que perguntaria uma pessoa especialista em direito? E uma especialista em dados?', 'Montem uma lista conjunta das informações de que ambos os perfis precisariam para revisar o relatório.'],

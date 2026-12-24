@@ -12,7 +12,7 @@ const links = [
   { id: 'erae', label: 'Estándar ERAE' },
   { id: 'autoevaluacion', label: 'Autoevaluación' },
   { id: 'glosario', label: 'Glosario' },
-  { id: 'autoras', label: 'Autoría' },
+  { id: 'creditos', label: 'Créditos' },
 ]
 
 const languages = [
