@@ -225,3 +225,61 @@ export const norms: Norm[] = [
       'Incorporó el art. 222 bis (peligro de reiteración delictiva). Una categoría legal no autoriza a delegar su ponderación en un sistema automatizado.',
   },
 ]
+
+export type AiRule = { id: string; name: string; status: string; sourceUrl: string; rule: string; inCase: string }
+
+const aiActUrl = 'https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=OJ:L_202401689'
+
+// Resúmenes propios de los textos oficiales; el Reglamento europeo se usa solo como comparación.
+export const aiRules: AiRule[] = [
+  {
+    id: 'ley25326-20',
+    name: 'Ley 25.326, art. 20',
+    status: 'Argentina · vigente',
+    sourceUrl: 'https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/texto',
+    rule:
+      'Una decisión judicial que valore conductas humanas no puede tener como único fundamento el resultado de un tratamiento informatizado de datos que defina el perfil o la personalidad de alguien. El acto contrario es insanablemente nulo.',
+    inCase:
+      'La fiscalía presenta el 0,89 como un refuerzo, no como el único fundamento. La prueba de sustracción sirve para comprobarlo: sin el puntaje, solo queda la gravedad abstracta del hecho.',
+  },
+  {
+    id: 'ria-5',
+    name: 'Reglamento de IA, art. 5.1.d',
+    status: 'Unión Europea · aplicable desde febrero de 2025',
+    sourceUrl: aiActUrl,
+    rule:
+      'Prohíbe evaluar el riesgo de que una persona cometa un delito basándose únicamente en su perfil o en rasgos de su personalidad. No alcanza a los sistemas que apoyan una valoración humana ya basada en hechos objetivos y verificables, vinculados con una actividad delictiva.',
+    inCase:
+      'La primera pregunta sería en qué se apoya el puntaje. Si se quita el registro ajeno, quedan variables como el barrio y el nivel educativo, no hechos de Mateo.',
+  },
+  {
+    id: 'ria-anexo3',
+    name: 'Reglamento de IA, anexo III',
+    status: 'Unión Europea · exigible desde diciembre de 2027',
+    sourceUrl: aiActUrl,
+    rule:
+      'Clasifica como de alto riesgo, entre otros, los sistemas policiales que estiman si alguien cometerá un delito o reincidirá sin apoyarse solo en su perfil, y los que ayudan a una autoridad judicial a interpretar los hechos y el derecho.',
+    inCase:
+      'El modelo del ejemplo estima reincidencia. Con esa finalidad, la validación, los datos y el margen de error dejan de ser un detalle técnico.',
+  },
+  {
+    id: 'ria-14',
+    name: 'Reglamento de IA, art. 14',
+    status: 'Unión Europea · exigible desde diciembre de 2027',
+    sourceUrl: aiActUrl,
+    rule:
+      'Quien supervisa un sistema de alto riesgo debe poder entender sus límites, advertir el sesgo de automatización y descartar el resultado.',
+    inCase:
+      'Es la diferencia entre un juez que revisa la jugada y uno que firma al pie de lo que marca la pantalla.',
+  },
+  {
+    id: 'ria-86',
+    name: 'Reglamento de IA, art. 86',
+    status: 'Unión Europea · para sistemas de alto riesgo del anexo III',
+    sourceUrl: aiActUrl,
+    rule:
+      'La persona afectada por ciertas decisiones apoyadas en estos sistemas puede pedir una explicación clara del papel que tuvo la IA y de los elementos principales de la decisión. Admite excepciones legales.',
+    inCase:
+      'La defensa de Mateo necesita esa información para cuestionar el 0,89: qué datos entraron, cuánto pesaron y qué lugar ocuparon en el pedido.',
+  },
+]

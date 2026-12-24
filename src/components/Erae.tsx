@@ -6,7 +6,7 @@ import { ArrowRight, BookOpen, CheckCircle2, ChevronDown, Circle, Gavel, RotateC
 import SectionHeader from './SectionHeader'
 import Chapter from './Chapter'
 import ReviewSheet from './ReviewSheet'
-import { norms, pillars, precedents } from '../data/erae'
+import { aiRules, norms, pillars, precedents } from '../data/erae'
 import { checklistHash, readChecklist, reviewAnchor } from '../data/erae-share'
 
 const tone = {
@@ -289,6 +289,34 @@ export default function Erae({ onChecklistFragmentChange }: { onChecklistFragmen
         </figure>
 
         <div className="mt-12 space-y-4">
+          <Chapter title={t("IA y decisiones automatizadas")} meta={t("Qué dicen la ley argentina y el Reglamento europeo de IA, aplicado al caso Mateo")} defaultOpen>
+            <div className="grid gap-5 md:grid-cols-2">
+              {aiRules.map((r, i) => (
+                <article key={r.id} className={`flex flex-col rounded-lg border border-slate-800 bg-paper p-5 sm:p-6 ${i === 0 ? 'md:col-span-2' : ''}`}>
+                  <p className="text-sm font-semibold text-var-soft">{t(r.status)}</p>
+                  <h4 className="mt-1 font-serif text-2xl font-semibold text-ink">{t(r.name)}</h4>
+                  <p className="mt-3 max-w-[70ch] leading-relaxed text-slate-200">{t(r.rule)}</p>
+                  <a href={r.sourceUrl} className="mb-5 mt-3 inline-block self-start text-sm font-semibold text-pitch-deep underline underline-offset-4">
+                    {t("Texto oficial:")} {t(r.name)}
+                  </a>
+                  <div className="mt-auto border-t border-slate-800 pt-4">
+                    <p className="mb-1 flex items-center gap-2 text-sm font-semibold text-pitch-deep">
+                      <Gavel className="h-4 w-4" aria-hidden /> {t("En el caso Mateo")}
+                    </p>
+                    <p className="max-w-[70ch] text-sm leading-relaxed text-slate-200">{t(r.inCase)}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="mt-5 max-w-[75ch] text-sm leading-relaxed text-slate-300">
+              {t("El Reglamento europeo no rige en Argentina: se incluye como comparación. Los resúmenes no reemplazan los textos oficiales y el cruce con el caso ficticio tiene fines académicos.")}{' '}
+              {t("Fechas de alto riesgo según el")}{' '}
+              <a href="https://eur-lex.europa.eu/legal-content/ES/ALL/?uri=OJ%3AL_202601744" className="font-semibold text-ink underline underline-offset-4">
+                {t("Reglamento (UE) 2026/1744")}
+              </a>.
+            </p>
+          </Chapter>
+
           <Chapter title={t("Jurisprudencia comparada")} meta={t('{0} fallos · EE. UU., Canadá, Alemania, Reino Unido, Europa y Corte IDH', precedents.length)}>
             <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
               <fieldset className="space-y-2">

@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import ts from 'typescript'
 import { expect, test } from 'vitest'
 import { defenseFacts, mateoProfile, prosecutionGrounds, scoreFactors, technicalGaps } from './data/caso'
-import { norms, pillars, precedents } from './data/erae'
+import { aiRules, norms, pillars, precedents } from './data/erae'
 import { questions } from './data/assessment'
 import en from './messages.en'
 import pt from './messages.pt'
@@ -19,6 +19,7 @@ test.each([['en', en], ['pt', pt]])('the %s catalog covers Spanish source keys w
     ...scoreFactors.flatMap(({ label, shortLabel, detail }) => [label, shortLabel, detail]),
     ...pillars.flatMap(({ title, tagline, summary, checks, question }) => [title, title.replace('Revisabilidad ', ''), tagline, summary, ...checks, question]),
     ...precedents.flatMap(({ court, topic, summary, takeaway }) => [court, topic, summary, takeaway]),
+    ...aiRules.flatMap(({ name, status, rule, inCase }) => [name, status, rule, inCase]),
     ...norms.flatMap(({ id, detail }) => id === 'cn18' ? [] : [detail]),
     ...norms.filter(({ id }) => id === 'ley27785').map(({ scope }) => scope),
   ])

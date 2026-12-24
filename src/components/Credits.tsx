@@ -25,6 +25,14 @@ export default function Credits() {
           intro={t("Una monografía jurídica que cruzó la frontera de su disciplina para desentrañar la opacidad de los algoritmos.")}
         />
 
+        <article className="card mb-6 p-6 sm:p-8">
+          <h3 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">{t("De qué trata la monografía")}</h3>
+          <div className="mt-4 max-w-[70ch] space-y-4 leading-relaxed text-slate-200">
+            <p>{t("¿Cómo se cuestiona una conclusión cuyos fundamentos no pueden examinarse? La monografía estudia esa pregunta cuando un sistema de inteligencia artificial evalúa a una persona en un proceso penal, desde las garantías argentinas y con apoyo en el derecho comparado.")}</p>
+            <p>{t("Sostiene que la supervisión humana formal no basta: lo que el sistema aporta a una decisión, y sus límites, deben poder revisarse y discutirse. Por eso propone el ERAE, un estándar que examina el resultado en tres planos, técnico, procesal y judicial, sin sustituir a quien juzga.")}</p>
+          </div>
+        </article>
+
         <div className="grid gap-6 md:grid-cols-2">
           <article className="card relative overflow-hidden p-6 sm:p-8">
             <div className="flex items-center gap-4 sm:gap-5">

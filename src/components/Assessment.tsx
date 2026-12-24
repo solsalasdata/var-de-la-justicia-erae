@@ -32,7 +32,7 @@ function Question({ question, index }: { question: typeof questions[number]; ind
         className="mt-3 min-h-[44px] rounded-lg border border-slate-700 px-3 font-semibold text-ink hover:bg-mist disabled:cursor-not-allowed disabled:opacity-60">
         {t('Comprobar respuesta')}
       </button>
-      <p ref={feedback} role="status" className="mt-2 text-sm">
+      <p ref={feedback} role="status" className="mt-2 scroll-mb-4 text-sm">
         {checked && <><strong>{choice === question.answer ? t('Respuesta correcta.') : t('Todavía no.')}</strong> {t(question.feedback)}</>}
       </p>
     </fieldset>
