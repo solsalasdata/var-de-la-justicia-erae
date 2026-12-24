@@ -38,13 +38,13 @@ test.describe('modo docente en un móvil horizontal', () => {
     await page.goto('/')
     await page.getByRole('button', { name: 'Modo docente' }).tap()
     await page.getByRole('button', { name: 'Abrir menú' }).tap()
-    const credits = page.getByRole('link', { name: 'Autoría' })
+    const credits = page.getByRole('link', { name: 'Créditos' })
     await page.getByRole('navigation').getByRole('list').evaluate((menu) => {
       menu.scrollTop = menu.scrollHeight
     })
     await expect(credits).toBeInViewport({ ratio: 1 })
     await credits.tap()
-    await expect(page).toHaveURL(/#autoras$/)
+    await expect(page).toHaveURL(/#creditos$/)
   })
 })
 
@@ -109,7 +109,7 @@ test('traduce los textos de la monografía sin renombrar las fuentes jurídicas'
   await expect(proposal).toContainText('Using artificial intelligence tools in criminal proceedings requires technical transparency')
   await expect(proposal).toContainText('effective auditability and independent human reasoning.')
   await expect(page.locator('#prologo blockquote')).toHaveText('“A number can express a probability, but it should never be mistaken for a judgment. Artificial intelligence can be an assistant referee. Never the referee.”')
-  await expect(page.locator('#autoras').getByText(/Your technical insight into artificial intelligence.*Monograph acknowledgements/)).toBeVisible()
+  await expect(page.locator('#creditos').getByText(/Your technical insight into artificial intelligence.*Monograph acknowledgements/)).toBeVisible()
   await page.getByRole('button', { name: 'Argentine law Constitución Nacional, Ley 25.326, CPPF and Ley 27.785' }).click()
   await expect(page.getByRole('link', { name: 'Official text: Art. 18 CN' })).toBeVisible()
   await expect(page.getByText('Amendment to the CPPF (Federal Code of Criminal Procedure)')).toBeVisible()
@@ -122,7 +122,7 @@ test('conserva Glosario al cambiar de idioma en una pantalla alta', async ({ pag
   await page.goto('/')
   await page.getByRole('link', { name: 'Glosario', exact: true }).click()
   await expect(page).toHaveURL(/#glosario$/)
-  await expect(page.locator('#autoras h2')).toBeInViewport()
+  await expect(page.locator('#creditos h2')).toBeInViewport()
   const switcher = page.getByRole('link', { name: 'EN — English' })
   await expect(switcher).toHaveAttribute('href', '/en/#glosario')
   await switcher.click()

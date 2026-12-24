@@ -44,7 +44,7 @@ const messages = {
   "Balanza 3D": "3D scales",
   "Estándar ERAE": "ERAE standard",
   "Glosario": "Glossary",
-  "Autoría": "Credits",
+  "Créditos": "Credits",
   "Navegación principal": "Main navigation",
   "Cerrar menú": "Close menu",
   "Abrir menú": "Open menu",

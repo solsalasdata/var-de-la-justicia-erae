@@ -13,10 +13,10 @@ function Portrait({ initials, photo }: { initials: string; photo?: string }) {
     : <span aria-hidden className={`${frame} grid place-items-center bg-mist font-serif text-2xl font-semibold text-ink`}>{initials}</span>
 }
 
-export default function Authors() {
+export default function Credits() {
   const t = useTranslation()
   return (
-    <section id="autoras" className="relative border-t border-slate-800/60 py-24">
+    <section id="creditos" className="relative border-t border-slate-800/60 py-24">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeader
           chapter={t("Ficha técnica")}
@@ -70,6 +70,12 @@ export default function Authors() {
                 {t("Especialista en Inteligencia Artificial, Visión por Computadora y auditoría algorítmica")}
               </li>
               <li className="flex gap-2.5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+                <a href="mailto:sol.salas.data@gmail.com" className="font-mono text-pitch-deep hover:underline">
+                  sol.salas.data@gmail.com
+                </a>
+              </li>
+              <li className="flex gap-2.5">
                 <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
                 <a href="https://www.linkedin.com/in/sol-salas-ds/" className="font-semibold text-pitch-deep underline underline-offset-4">
                   LinkedIn
@@ -111,7 +117,7 @@ export default function Authors() {
           </div>
         </article>
       </div>
-      <TeacherPrompt section="autoras" />
+      <TeacherPrompt section="creditos" />
     </section>
   )
 }

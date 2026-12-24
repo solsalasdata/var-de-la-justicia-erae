@@ -6,7 +6,7 @@ import CaseRelato from './components/CaseRelato'
 import Balanza from './components/Balanza'
 import Erae from './components/Erae'
 import Assessment from './components/Assessment'
-import Authors from './components/Authors'
+import Credits from './components/Credits'
 import Footer from './components/Footer'
 import Glossary from './components/Glossary'
 import { useTranslation } from './i18n'
@@ -68,7 +68,7 @@ export default function App() {
         <Erae onChecklistFragmentChange={setChecklistFragment} />
         <Assessment />
         <Glossary />
-        <Authors />
+        <Credits />
       </main>
       <Footer />
     </TeacherContext.Provider>
