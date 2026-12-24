@@ -75,7 +75,7 @@ export type Precedent = {
   topic: string
   summary: string
   takeaway: string
-  sourceUrl?: string
+  sourceUrl: string
 }
 
 export const precedents: Precedent[] = [
@@ -161,6 +161,7 @@ export const precedents: Precedent[] = [
     court: 'Corte Interamericana de Derechos Humanos',
     year: '2008',
     citation: 'Excepción Preliminar, Fondo, Reparaciones y Costas (30/10/2008)',
+    sourceUrl: 'https://www.corteidh.or.cr/docs/casos/articulos/seriec_187_esp.pdf',
     topic: 'Prisión preventiva · límites convencionales',
     summary:
       'Reafirmó los límites que rigen la privación cautelar de la libertad y la necesidad de evitar que se convierta en una respuesta punitiva anticipada.',
@@ -224,4 +225,20 @@ export const norms: Norm[] = [
     detail:
       'Incorporó el art. 222 bis (peligro de reiteración delictiva). Una categoría legal no autoriza a delegar su ponderación en un sistema automatizado.',
   },
+]
+
+// Límites que la propia monografía le reconoce a la propuesta.
+export const limits = [
+  { title: 'No decide por el juez', detail: 'Quien juzga valora el resultado y funda la decisión con razones propias. Esa responsabilidad no pasa al desarrollador, al proveedor ni a quien opera la herramienta.' },
+  { title: 'No es otra inteligencia artificial', detail: 'No se trata de crear un sistema que controle a otro, sino de garantías para que las personas puedan examinar, discutir y valorar un resultado.' },
+  { title: 'No da una solución automática', detail: 'Un defecto técnico no produce por sí solo la nulidad del procedimiento ni la libertad del imputado. La consecuencia depende de su gravedad y del papel que tuvo el sistema.' },
+  { title: 'No es una fórmula', detail: 'La prueba de sustracción es un criterio para controlar los argumentos. No reemplaza los requisitos legales de cada medida.' },
+  { title: 'No exige abrir siempre el código fuente', detail: 'Puede haber intereses legítimos de propiedad intelectual o de seguridad. Para eso existen el acceso controlado y los peritos independientes, sin vaciar el derecho de defensa.' },
+  { title: 'No prohíbe la tecnología', detail: 'La inteligencia artificial puede ordenar información y asistir en una investigación. El control es más intenso cuanto más afecta el resultado los derechos de una persona.' },
+  { title: 'No reemplaza la ley vigente', detail: 'Es una propuesta académica que busca precisar cómo deben operar las garantías existentes. Todavía no es una norma.' },
+]
+
+export const doctrine = [
+  { topic: 'Garantías penales', authors: 'Luigi Ferrajoli · Eugenio Raúl Zaffaroni · Günther Jakobs · Jesús-María Silva Sánchez' },
+  { topic: 'Crítica de los sistemas algorítmicos', authors: 'Cathy O’Neil, Weapons of Math Destruction · Virginia Eubanks · Frank Pasquale' },
 ]

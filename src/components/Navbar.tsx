@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react'
-import { GraduationCap, Menu, MonitorPlay, X } from 'lucide-react'
+import { Menu, MonitorPlay, X } from 'lucide-react'
 import { useLocale, useTranslation } from '../i18n'
-import { useTeacherMode } from '../teacher'
 import ThemeToggle from './ThemeToggle'
 
 const links = [
   { id: 'inicio', label: 'Inicio' },
   { id: 'prologo', label: 'Prólogo' },
   { id: 'caso', label: 'Caso Mateo' },
-  { id: 'balanza', label: 'Balanza 3D' },
-  { id: 'erae', label: 'Estándar ERAE' },
+  { id: 'balanza', label: 'Balanza' },
+  { id: 'erae', label: 'ERAE' },
+  { id: 'resolucion', label: 'Resolución' },
+  { id: 'limites', label: 'Límites' },
+  { id: 'fuentes', label: 'Fuentes' },
   { id: 'glosario', label: 'Glosario' },
   { id: 'creditos', label: 'Créditos' },
 ]
@@ -20,10 +22,9 @@ const languages = [
   { locale: 'pt', path: '/pt/', label: 'PT — Português', lang: 'pt-BR' },
 ]
 
-export default function Navbar({ toggleTeacher, checklistFragment }: { toggleTeacher: () => void; checklistFragment: string }) {
+export default function Navbar({ checklistFragment }: { checklistFragment: string }) {
   const t = useTranslation()
   const locale = useLocale()
-  const teacher = useTeacherMode()
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState<string | null>(null)
   const [scrolled, setScrolled] = useState(false)
@@ -73,7 +74,7 @@ export default function Navbar({ toggleTeacher, checklistFragment }: { toggleTea
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-on-accent text-pitch">
             <MonitorPlay className="h-4 w-4" aria-hidden />
           </span>
-          <span className={`hidden font-serif text-base font-semibold tracking-tight sm:inline ${teacher ? 'xl:hidden 2xl:inline' : ''}`}>{t('El VAR de la Justicia')}</span>
+          <span className="hidden font-serif text-base font-semibold tracking-tight sm:inline xl:hidden 2xl:inline">{t('El VAR de la Justicia')}</span>
         </a>
 
         <ul className="hidden items-center rounded-full border border-white/80 bg-white/45 p-1 backdrop-blur-xl xl:flex">
@@ -94,16 +95,6 @@ export default function Navbar({ toggleTeacher, checklistFragment }: { toggleTea
 
         <div className="flex shrink-0 items-center gap-1">
           <ThemeToggle />
-          <button
-            type="button"
-            aria-pressed={teacher}
-            aria-label={t('Modo docente')}
-            onClick={toggleTeacher}
-            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-slate-700 px-2 text-sm font-semibold ${teacher ? 'bg-pitch text-on-accent' : 'bg-paper text-ink'}`}
-          >
-            <GraduationCap className="h-5 w-5" aria-hidden />
-            <span className="hidden sm:inline">{t('Modo docente')}</span>
-          </button>
           {languages.filter((language) => language.locale !== locale).map(({ locale: id, path, label, lang }) => (
             <a key={id} href={`${path}${languageHash}`} lang={lang} hrefLang={lang} aria-label={label} className="grid min-h-[44px] min-w-[44px] place-items-center rounded-lg font-mono text-sm font-semibold uppercase text-ink hover:bg-paper">
               {id}

@@ -1,5 +1,4 @@
 import { useLocale, useTranslation } from '../i18n'
-import TeacherPrompt from './TeacherPrompt'
 import GlossaryTerm from './GlossaryTerm'
 import { useState } from 'react'
 import { AlertTriangle, Camera, Clock, Eye, Flag, Quote, RotateCcw, Siren, Tv, UserCheck } from 'lucide-react'
@@ -265,7 +264,6 @@ export default function Prologue() {
           </figcaption>
         </figure>
       </div>
-      <TeacherPrompt section="prologo" />
     </section>
   )
 }

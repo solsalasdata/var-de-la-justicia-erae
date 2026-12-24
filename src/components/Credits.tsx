@@ -1,5 +1,4 @@
 import { useTranslation } from '../i18n'
-import TeacherPrompt from './TeacherPrompt'
 import { BrainCircuit, ExternalLink, GraduationCap, Mail, MapPin, Trophy } from 'lucide-react'
 import SectionHeader from './SectionHeader'
 
@@ -117,7 +116,6 @@ export default function Credits() {
           </div>
         </article>
       </div>
-      <TeacherPrompt section="creditos" />
     </section>
   )
 }

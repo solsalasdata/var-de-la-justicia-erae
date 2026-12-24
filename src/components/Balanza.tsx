@@ -1,5 +1,4 @@
 import { useLocale, useTranslation } from '../i18n'
-import TeacherPrompt from './TeacherPrompt'
 import { lazy, Suspense, useCallback, useState } from 'react'
 import { AlertOctagon, ArrowRight, HelpCircle, Move3d, RotateCcw, Scale } from 'lucide-react'
 import SectionHeader from './SectionHeader'
@@ -73,7 +72,7 @@ export default function Balanza() {
     <section id="balanza" tabIndex={-1} aria-labelledby="balanza-titulo" className="relative border-t border-slate-800 py-24">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeader
-          chapter={t("Sala VAR 3D")}
+          chapter={`6 · ${t('La balanza')}`}
           tone="alert"
           title={
             <>
@@ -223,7 +222,6 @@ export default function Balanza() {
           </a>
         </div>
       </div>
-      <TeacherPrompt section="balanza" />
     </section>
   )
 }

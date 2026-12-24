@@ -1,7 +1,6 @@
 import { glossary } from '../data/glossary'
 import { useLocale, useTranslation } from '../i18n'
 import SectionHeader from './SectionHeader'
-import TeacherPrompt from './TeacherPrompt'
 
 export default function Glossary() {
   const locale = useLocale()
@@ -26,7 +25,6 @@ export default function Glossary() {
           })}
         </div>
       </div>
-      <TeacherPrompt section="glosario" />
     </section>
   )
 }

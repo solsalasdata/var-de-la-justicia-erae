@@ -36,13 +36,12 @@ for (const path of ['/', '/en/', '/pt/']) {
   })
 }
 
-for (const [path, teacher] of [['/', 'Modo docente'], ['/en/', 'Teaching mode'], ['/pt/', 'Modo docente']]) {
-  test(`keeps the navigation inside the viewport on ${path}`, async ({ page }) => {
+for (const [path, width] of ['/', '/en/', '/pt/'].flatMap((path) => [390, 1280, 1536].map((width) => [path, width]))) {
+  test(`keeps the navigation inside the viewport on ${path} at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
     await page.goto(path)
     const nav = page.getByRole('navigation').first()
     const overflow = () => nav.evaluate((element) => element.scrollWidth - element.clientWidth)
-    await expect.poll(overflow).toBe(0)
-    await nav.getByRole('button', { name: teacher }).press('Space')
     await expect.poll(overflow).toBe(0)
   })
 }

@@ -6,18 +6,6 @@ import Erae from './Erae'
 
 afterEach(cleanup)
 
-it('permite recorrer los precedentes con el teclado y muestra la fuente de la selección', async () => {
-  const user = userEvent.setup()
-  render(<Erae />)
-  fireEvent.click(screen.getByRole('button', { name: /Jurisprudencia comparada/ }))
-  screen.getByRole('radio', { name: /State v. Loomis/ }).focus()
-  await user.keyboard('{ArrowDown}')
-  expect((screen.getByRole('radio', { name: /Ewert v. Canada/ }) as HTMLInputElement).checked).toBe(true)
-  expect(screen.getByRole('link', { name: 'Fuente oficial: Ewert v. Canada' }).getAttribute('href')).toBe(
-    'https://www.scc-csc.ca/cases-dossiers/search-recherche/37233/',
-  )
-})
-
 it('solo completa la revisión al marcar los tres pilares y conserva el foco al reiniciar', async () => {
   const user = userEvent.setup()
   render(<Erae />)

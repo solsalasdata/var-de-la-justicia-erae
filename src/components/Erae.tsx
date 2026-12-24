@@ -1,12 +1,9 @@
 import { useTranslation } from '../i18n'
-import TeacherPrompt from './TeacherPrompt'
-import GlossaryTerm from './GlossaryTerm'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowRight, BookOpen, CheckCircle2, ChevronDown, Circle, Gavel, RotateCcw } from 'lucide-react'
+import { ArrowRight, BookOpen, CheckCircle2, ChevronDown, Circle, RotateCcw } from 'lucide-react'
 import SectionHeader from './SectionHeader'
-import Chapter from './Chapter'
 import ReviewSheet from './ReviewSheet'
-import { norms, pillars, precedents } from '../data/erae'
+import { pillars } from '../data/erae'
 import { checklistHash, readChecklist, reviewAnchor } from '../data/erae-share'
 
 const tone = {
@@ -21,7 +18,6 @@ export default function Erae({ onChecklistFragmentChange }: { onChecklistFragmen
   const [share, setShare] = useState<'copied' | string | null>(null)
   const [openPillar, setOpenPillar] = useState<string | null>(null)
   const [step, setStep] = useState<number | null>(null)
-  const [caseId, setCaseId] = useState(precedents[0].id)
   const reviewHeading = useRef<HTMLHeadingElement>(null)
   const stepHeading = useRef<HTMLHeadingElement>(null)
   const guided = step !== null
@@ -73,7 +69,6 @@ export default function Erae({ onChecklistFragmentChange }: { onChecklistFragmen
   const totalChecks = pillars.reduce((a, p) => a + p.checks.length, 0)
   const doneChecks = pillars.reduce((a, p) => a + pillarDone(p.id, p.checks.length), 0)
   const complete = doneChecks === totalChecks
-  const selected = precedents.find((p) => p.id === caseId) ?? precedents[0]
 
   useLayoutEffect(() => {
     onChecklistFragmentChange?.(doneChecks > 0 ? checklistHash(checked) : '')
@@ -83,7 +78,7 @@ export default function Erae({ onChecklistFragmentChange }: { onChecklistFragmen
     <section id="erae" className="relative border-t border-slate-800 py-24">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeader
-          chapter={t("Revisión VAR")}
+          chapter={`7 · ${t('El estándar')}`}
           tone="pitch"
           title={
             <>
@@ -288,69 +283,10 @@ export default function Erae({ onChecklistFragmentChange }: { onChecklistFragmen
           </blockquote>
         </figure>
 
-        <div className="mt-12 space-y-4">
-          <Chapter title={t("Jurisprudencia comparada")} meta={t('{0} fallos · EE. UU., Canadá, Alemania, Reino Unido, Europa y Corte IDH', precedents.length)}>
-            <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-              <fieldset className="space-y-2">
-                <legend className="sr-only">{t("Precedentes")}</legend>
-                {precedents.map((p) => (
-                  <label
-                    key={p.id}
-                    className={`relative flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border px-4 py-3 text-left transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink ${
-                      p.id === caseId ? 'border-pitch bg-pitch/10' : 'border-slate-800 hover:border-slate-600'
-                    }`}
-                  >
-                    <input className="sr-only" type="radio" name="precedente" checked={p.id === caseId} onChange={() => setCaseId(p.id)} />
-                    <span>
-                      <span className="block font-serif text-base font-semibold italic text-ink">{p.name}</span>
-                      <span className="block text-xs text-slate-400">{t(p.court)}</span>
-                    </span>
-                    <span className="font-mono shrink-0 rounded-sm bg-var px-2 py-0.5 text-xs font-bold text-ink">{p.year}</span>
-                  </label>
-                ))}
-              </fieldset>
-
-              <article key={selected.id} className="tv-rise h-fit rounded-lg bg-night/60 p-5 sm:p-6">
-                <h4 className="font-serif text-3xl font-semibold italic text-ink">{selected.name}</h4>
-                <p className="mt-2 text-sm font-semibold text-var-soft">{t(selected.topic)}</p>
-                <p className="mt-1 text-sm text-slate-400">
-                  {t(selected.court)} · <span className="font-mono text-slate-300">{selected.citation}</span>
-                </p>
-                <p className="mt-5 leading-relaxed text-slate-200">{t(selected.summary)}</p>
-                {selected.sourceUrl && (
-                  <a href={selected.sourceUrl} className="mt-3 inline-block text-sm font-semibold text-pitch-deep underline underline-offset-4">
-                    {t("Fuente oficial:")} {selected.name}
-                  </a>
-                )}
-                <div className="mt-5 border-t border-slate-800 pt-4">
-                  <p className="mb-1 flex items-center gap-2 text-sm font-semibold text-pitch-deep">
-                    <Gavel className="h-4 w-4" aria-hidden /> {t("Aporte al ERAE")}
-                  </p>
-                  <p className="text-sm leading-relaxed text-slate-200">{t(selected.takeaway)}</p>
-                </div>
-              </article>
-            </div>
-          </Chapter>
-
-          <Chapter title={t("Normativa argentina")} meta={t("Constitución Nacional, Ley 25.326, CPPF y Ley 27.785")}>
-            <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-              {norms.map((n) => (
-                <article key={n.id} className="border-t-2 border-slate-700 pt-3">
-                  <p className="font-tv text-base font-bold uppercase tracking-wide text-var-soft">{n.id === 'ley27785' ? t(n.scope) : n.scope}</p>
-                  <h4 className="mt-1 font-serif text-xl font-semibold text-ink">{n.name}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                    {n.id === 'cn18' ? <><GlossaryTerm term="dueProcess" />{t(', inviolabilidad de la defensa en juicio y principio de inocencia.')}</> : t(n.detail)}
-                  </p>
-                  <a href={n.sourceUrl} className="mt-2 inline-block text-sm font-semibold text-pitch-deep underline underline-offset-4">
-                    {t("Texto oficial:")} {n.name}
-                  </a>
-                </article>
-              ))}
-            </div>
-          </Chapter>
-        </div>
+        <a href="#resolucion" className="mt-12 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-pitch px-4 text-sm font-bold text-on-accent hover:bg-pitch-soft">
+          {t('Volver al caso Mateo')} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+        </a>
       </div>
-      <TeacherPrompt section="erae" />
     </section>
   )
 }
