@@ -54,7 +54,7 @@ export default function Credits() {
 
           <article className="card relative overflow-hidden p-6 sm:p-8">
             <div className="flex items-center gap-4 sm:gap-5">
-              <Portrait initials="SS" />
+              <Portrait initials="SS" photo="/sol-salas.jpg" />
               <div className="min-w-0">
                 <h3 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">Lic. Sol Brenda Salas</h3>
                 <p className="mt-1 text-sm font-semibold text-var-soft">{t("Colaboración técnica en IA y Ciencia de Datos")}</p>
