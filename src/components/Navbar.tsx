@@ -10,7 +10,6 @@ const links = [
   { id: 'caso', label: 'Caso Mateo' },
   { id: 'balanza', label: 'Balanza 3D' },
   { id: 'erae', label: 'Estándar ERAE' },
-  { id: 'autoevaluacion', label: 'Autoevaluación' },
   { id: 'glosario', label: 'Glosario' },
   { id: 'creditos', label: 'Créditos' },
 ]
