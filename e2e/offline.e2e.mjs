@@ -17,3 +17,15 @@ test('installs the offline worker and opens all locales without a network', asyn
     expect(config.icons.map(({ sizes }) => sizes)).toEqual(['192x192', '512x512'])
   }
 })
+
+test('con conexión muestra la página publicada aunque haya una copia anterior guardada', async ({ page }) => {
+  await page.goto('/')
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true)
+  await page.evaluate(async () => {
+    const name = (await caches.keys()).find((key) => key.startsWith('erae-offline-'))
+    const old = new Response('<h1>versión anterior</h1>', { headers: { 'content-type': 'text/html' } })
+    await (await caches.open(name)).put('/', old)
+  })
+  await page.reload()
+  await expect(page.locator('#caso')).toBeAttached()
+})
