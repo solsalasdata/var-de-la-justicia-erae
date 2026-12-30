@@ -24,20 +24,29 @@ export default function Credits() {
           intro={t("Una monografía jurídica que cruzó la frontera de su disciplina para desentrañar la opacidad de los algoritmos.")}
         />
 
+        <article className="card mb-6 p-6 sm:p-8">
+          <h3 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">{t("De qué trata la monografía")}</h3>
+          <div className="mt-4 max-w-[70ch] space-y-4 leading-relaxed text-slate-200">
+            <p>{t("¿Cómo se cuestiona una conclusión cuyos fundamentos no pueden examinarse? La monografía estudia esa pregunta cuando un sistema de inteligencia artificial evalúa a una persona en un proceso penal, desde las garantías argentinas y con apoyo en el derecho comparado.")}</p>
+            <p>{t("Sostiene que la supervisión humana formal no basta: lo que el sistema aporta a una decisión, y sus límites, deben poder revisarse y discutirse. Por eso propone el ERAE, un estándar que examina el resultado en tres planos, técnico, procesal y judicial, sin sustituir a quien juzga.")}</p>
+          </div>
+        </article>
+
         <div className="grid gap-6 md:grid-cols-2">
           <article className="card relative overflow-hidden p-6 sm:p-8">
             <div className="flex items-center gap-4 sm:gap-5">
-              <Portrait initials="GC" />
+              <Portrait initials="GC" photo="/galilea-churquina.jpg" />
               <div className="min-w-0">
                 <h3 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">Galilea Selena Churquina</h3>
                 <p className="mt-1 text-sm font-semibold text-pitch-deep">{t("Autora de la monografía")}</p>
               </div>
             </div>
+            <div className="mt-5 space-y-3 text-sm leading-relaxed text-slate-300">
+              <p>{t("Estudiante avanzada de Abogacía en la Universidad Católica de Salta (UCASAL), con especial interés en Derecho Penal, Derechos Humanos, Derecho Internacional y la relación entre el Derecho y las nuevas tecnologías.")}</p>
+              <p>{t("Ganadora de un concurso internacional de investigación jurídica, con participación en espacios académicos, institucionales y de liderazgo. Interesada en la investigación, la innovación, el compromiso social y la formación interdisciplinaria.")}</p>
+              <p>{t("Con una visión orientada a integrar el Derecho, las Relaciones Internacionales y la tecnología, busca desarrollar una trayectoria profesional con perspectiva global, pensamiento crítico y vocación de transformación.")}</p>
+            </div>
             <ul className="mt-5 space-y-2.5 text-sm text-slate-300">
-              <li className="flex gap-2.5">
-                <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
-                {t("Estudiante avanzada de Abogacía, Universidad Católica de Salta (UCASAL)")}
-              </li>
               <li className="flex gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden />
                 Jujuy, Argentina

@@ -26,10 +26,10 @@ El proyecto cruza **Derecho Penal** e **Inteligencia Artificial / Ciencia de Dat
 | `#erae` | El **VAR Jurídico** en cinco pasos (informe IA → revisión técnica → procesal → judicial → decisión humana) y las tres dimensiones inseparables del **ERAE**. La mesa de revisión ofrece modo libre o guiado sobre el mismo checklist, con una ficha final que se puede imprimir o guardar en PDF desde el navegador. |
 | `#resolucion` | Vuelta al caso: **prueba de sustracción argumental**, extracto de la resolución judicial ficticia con sus fundamentos y cierre de la historia. |
 | `#limites` | Lo que el ERAE no hace, según la propia monografía. |
-| `#fuentes` | Normativa argentina, jurisprudencia comparada y doctrina, a la vista y con enlaces a los textos oficiales. |
+| `#fuentes` | Normativa argentina, reglas sobre IA y decisiones automatizadas (Ley 25.326 y Reglamento europeo de IA, cruzadas con el caso), jurisprudencia comparada y doctrina, a la vista y con enlaces a los textos oficiales. |
 | `#creditos` | Autoría, colaboración interdisciplinaria y fallo oficial del Comité Evaluador. |
 
-**Jurisprudencia y normativa:** *State v. Loomis* (2016), *Ewert v. Canada* (2018), BVerfG (2023), *R (Bridges) v. South Wales Police* (2020), *Glukhin v. Rusia* (2023), *SCHUFA* (TJUE, 2023), *Bayarri vs. Argentina* (Corte IDH, 2008); arts. 18, 19, 43 y 75 inc. 22 CN, Ley 25.326, CPPF y Ley 27.785.
+**Jurisprudencia y normativa:** *State v. Loomis* (2016), *Ewert v. Canada* (2018), BVerfG (2023), *R (Bridges) v. South Wales Police* (2020), *Glukhin v. Rusia* (2023), *SCHUFA* (TJUE, 2023), *Bayarri vs. Argentina* (Corte IDH, 2008); arts. 18, 19, 43 y 75 inc. 22 CN, Ley 25.326, CPPF y Ley 27.785. Como comparación, Reglamento (UE) 2024/1689 de IA (arts. 5, 14 y 86, y anexo III), con las fechas del Reglamento (UE) 2026/1744.
 
 ## Lectura e idiomas
 

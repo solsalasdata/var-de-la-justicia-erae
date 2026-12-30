@@ -1,7 +1,7 @@
 import { useTranslation } from '../i18n'
 import GlossaryTerm from './GlossaryTerm'
 import SectionHeader from './SectionHeader'
-import { doctrine, norms, precedents } from '../data/erae'
+import { aiRules, doctrine, norms, precedents } from '../data/erae'
 
 const link = 'mt-2 inline-block text-sm font-semibold text-ink underline underline-offset-4'
 
@@ -30,6 +30,29 @@ export default function Sources() {
             </li>
           ))}
         </ul>
+
+        <h3 className="mt-14 font-serif text-2xl font-semibold text-ink">{t('IA y decisiones automatizadas')}</h3>
+        <p className="mt-2 max-w-[75ch] text-slate-200">{t('Qué dicen la ley argentina y el Reglamento europeo de IA, aplicado al caso Mateo')}.</p>
+        <ul className="mt-5 grid gap-x-10 gap-y-8 md:grid-cols-2">
+          {aiRules.map((r) => (
+            <li key={r.id} className="border-t border-slate-700 pt-3">
+              <h4 className="font-semibold text-ink">{t(r.name)}</h4>
+              <p className="text-sm text-slate-300">{t(r.status)}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-200">{t(r.rule)}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-200">
+                <strong className="text-ink">{t('En el caso Mateo')}:</strong> {t(r.inCase)}
+              </p>
+              <a href={r.sourceUrl} className={link}>{t('Texto oficial:')} {t(r.name)}</a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 max-w-[75ch] text-sm leading-relaxed text-slate-200">
+          {t('El Reglamento europeo no rige en Argentina: se incluye como comparación. Los resúmenes no reemplazan los textos oficiales y el cruce con el caso ficticio tiene fines académicos.')}{' '}
+          {t('Fechas de alto riesgo según el')}{' '}
+          <a href="https://eur-lex.europa.eu/legal-content/ES/ALL/?uri=OJ%3AL_202601744" className="font-semibold text-ink underline underline-offset-4">
+            {t('Reglamento (UE) 2026/1744')}
+          </a>.
+        </p>
 
         <h3 className="mt-14 font-serif text-2xl font-semibold text-ink">{t('Jurisprudencia comparada')}</h3>
         <ul className="mt-5 grid gap-x-10 gap-y-8 md:grid-cols-2">
