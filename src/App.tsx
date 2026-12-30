@@ -5,7 +5,6 @@ import Prologue from './components/Prologue'
 import CaseRelato from './components/CaseRelato'
 import Balanza from './components/Balanza'
 import Erae from './components/Erae'
-import Assessment from './components/Assessment'
 import Credits from './components/Credits'
 import Footer from './components/Footer'
 import Glossary from './components/Glossary'
@@ -66,7 +65,6 @@ export default function App() {
         <CaseRelato />
         <Balanza />
         <Erae onChecklistFragmentChange={setChecklistFragment} />
-        <Assessment />
         <Glossary />
         <Credits />
       </main>
