@@ -2,8 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import ts from 'typescript'
 import { expect, test } from 'vitest'
-import { defenseFacts, mateoProfile, prosecutionGrounds, scoreFactors, technicalGaps } from './data/caso'
-import { norms, pillars, precedents } from './data/erae'
+import { defenseFacts, mateoProfile, prosecutionGrounds, riskConcepts, scoreFactors, technicalGaps } from './data/caso'
+import { doctrine, limits, norms, pillars, precedents } from './data/erae'
 import en from './messages.en'
 import pt from './messages.pt'
 
@@ -13,6 +13,9 @@ test.each([['en', en], ['pt', pt]])('the %s catalog covers Spanish source keys w
     ...defenseFacts,
     ...mateoProfile.flatMap(({ k, v }) => [k, v]),
     ...technicalGaps.flatMap(({ k, v }) => [k, v]),
+    ...riskConcepts.flatMap(({ k, v }) => [k, v]),
+    ...limits.flatMap(({ title, detail }) => [title, detail]),
+    ...doctrine.map(({ topic }) => topic),
     ...prosecutionGrounds.map(({ label }) => label),
     ...scoreFactors.flatMap(({ label, shortLabel, detail }) => [label, shortLabel, detail]),
     ...pillars.flatMap(({ title, tagline, summary, checks, question }) => [title, title.replace('Revisabilidad ', ''), tagline, summary, ...checks, question]),

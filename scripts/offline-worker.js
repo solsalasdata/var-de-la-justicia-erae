@@ -22,6 +22,8 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(cacheName)
     const saved = await cache.match(key)
+    // Las páginas se piden primero a la red para no mostrar una versión anterior del sitio.
+    if (saved && request.mode === 'navigate') return fetch(request).catch(() => saved)
     return saved ?? fetch(request)
   })())
 })

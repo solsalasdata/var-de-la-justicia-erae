@@ -1,5 +1,4 @@
 import { useLocale, useTranslation } from '../i18n'
-import TeacherPrompt from './TeacherPrompt'
 import GlossaryTerm from './GlossaryTerm'
 import RotationControls from './RotationControls'
 import { lazy, Suspense, useCallback, useState } from 'react'
@@ -256,7 +255,6 @@ export default function Hero() {
           <span className="hidden lg:inline xl:hidden">·</span> Tucumán 2026
         </p>
       </div>
-      <TeacherPrompt section="inicio" />
     </section>
   )
 }

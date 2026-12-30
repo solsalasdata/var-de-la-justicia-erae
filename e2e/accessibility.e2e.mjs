@@ -1,10 +1,10 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-for (const [path, teacherLabel] of [['/', 'Modo docente'], ['/en/', 'Teaching mode'], ['/pt/', 'Modo docente']]) {
+for (const path of ['/', '/en/', '/pt/']) {
   for (const width of [390, 1280]) {
     for (const colorScheme of ['light', 'dark']) {
-      test(`axe: ${path} at ${width}px in ${colorScheme}, default and teaching mode with definition open`, async ({ page }) => {
+      test(`axe: ${path} at ${width}px in ${colorScheme}, default and with definition open`, async ({ page }) => {
         await page.emulateMedia({ colorScheme })
         await page.setViewportSize({ width, height: 844 })
         await page.goto(path)
@@ -18,11 +18,9 @@ for (const [path, teacherLabel] of [['/', 'Modo docente'], ['/en/', 'Teaching mo
           expect.soft(details, state).toEqual([])
         }
         await audit('default')
-        await page.getByRole('button', { name: teacherLabel }).click()
-        await audit('teaching mode')
         await page.locator('button[popovertarget]').first().click()
         await expect(page.locator(':popover-open')).toBeVisible()
-        await audit('teaching mode and open definition')
+        await audit('open definition')
       })
     }
   }

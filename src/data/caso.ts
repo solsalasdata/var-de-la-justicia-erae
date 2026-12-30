@@ -83,6 +83,13 @@ export const technicalGaps = [
   { k: 'Finalidad del modelo', v: 'Estima reincidencia, no peligro de fuga ni entorpecimiento' },
 ]
 
+// Distinción de la monografía: cada riesgo exige su propia fundamentación.
+export const riskConcepts = [
+  { k: 'Reincidencia', v: 'La posibilidad de que una persona vuelva a cometer un delito.' },
+  { k: 'Peligro de fuga', v: 'La posibilidad de que el imputado eluda el proceso.' },
+  { k: 'Entorpecimiento', v: 'La posibilidad de que interfiera con la producción o la conservación de la prueba.' },
+]
+
 export const prosecutionGrounds = [
   { label: 'Puntaje algorítmico {0} “refuerza” el peligro procesal', algorithmic: true },
   { label: 'Gravedad abstracta del hecho investigado', algorithmic: false },

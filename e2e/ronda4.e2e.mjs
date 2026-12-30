@@ -31,12 +31,11 @@ test.describe('glosario táctil', () => {
   })
 })
 
-test.describe('modo docente en un móvil horizontal', () => {
+test.describe('menú en un móvil horizontal', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } })
 
   test('permite desplazarse hasta el último enlace del menú', async ({ page }) => {
     await page.goto('/')
-    await page.getByRole('button', { name: 'Modo docente' }).tap()
     await page.getByRole('button', { name: 'Abrir menú' }).tap()
     const credits = page.getByRole('link', { name: 'Créditos' })
     await page.getByRole('navigation').getByRole('list').evaluate((menu) => {
@@ -48,29 +47,15 @@ test.describe('modo docente en un móvil horizontal', () => {
   })
 })
 
-test('persiste modo docente y cambia entre versiones con la sección actual', async ({ page }) => {
+test('cambia entre versiones con la sección actual', async ({ page }) => {
   await page.goto('/#caso')
-  const teaching = page.getByRole('button', { name: 'Modo docente' })
-  const classroom = page.locator('#caso').getByRole('complementary', { name: 'Sugerencias para el aula' })
-  await expect(classroom).toBeHidden()
-  await teaching.press('Space')
-  await expect(teaching).toHaveAttribute('aria-pressed', 'true')
-  await expect(classroom.getByText('Actividad sugerida:')).toBeVisible()
-  await expect(page.locator('html')).toHaveCSS('font-size', '18px')
-  await expect(page.locator('.tv-rise').first()).toHaveCSS('animation-name', 'none')
-  await page.reload()
-  await expect(teaching).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('link', { name: 'EN — English' }).click()
   await expect(page).toHaveURL(/\/en\/#caso$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.getByRole('button', { name: 'Teaching mode' })).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByRole('heading', { name: 'A statistic can become a prison cell' })).toBeInViewport()
-  await page.getByRole('button', { name: 'Show all' }).click()
-  await expect(page.getByRole('heading', { name: 'The algorithm signals 0.89 / 1.00 — high risk' })).toBeVisible()
-  await page.getByRole('button', { name: 'Teaching mode' }).click()
+  await expect(page.getByRole('heading', { name: 'What is behind the 0.89' })).toBeVisible()
   await page.getByRole('link', { name: 'ES — Español' }).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'es-AR')
-  await expect(teaching).toHaveAttribute('aria-pressed', 'false')
   await expect(page.getByRole('heading', { name: 'Una estadística puede convertirse en una celda' })).toBeVisible()
 })
 
@@ -89,15 +74,13 @@ test('cambia de idioma en la sección visible aunque el fragmento no haya cambia
   await expect(page.getByRole('heading', { name: /Effective Algorithmic Reviewability Standard/ })).toBeInViewport()
 })
 
-test('mantém a seção em português e traduz o glossário e as atividades', async ({ page }) => {
+test('mantém a seção em português e traduz o glossário', async ({ page }) => {
   await page.goto('/#caso')
   await expect(page.locator('#caso h2')).toBeInViewport()
   await page.getByRole('link', { name: 'PT — Português' }).click()
   await expect(page).toHaveURL(/\/pt\/#caso$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
   await expect(page.getByRole('heading', { name: 'Uma estatística pode virar uma cela' })).toBeInViewport()
-  await page.getByRole('button', { name: 'Modo docente' }).click()
-  await expect(page.locator('#caso').getByText('Quais argumentos da acusação se sustentam sem o relatório?')).toBeVisible()
   await page.getByRole('button', { name: 'ERAE', exact: true }).click()
   await expect(page.getByRole('group', { name: 'ERAE', exact: true }).getByText(/proposto na monografia/)).toBeVisible()
 })
@@ -110,7 +93,6 @@ test('traduce los textos de la monografía sin renombrar las fuentes jurídicas'
   await expect(proposal).toContainText('effective auditability and independent human reasoning.')
   await expect(page.locator('#prologo blockquote')).toHaveText('“A number can express a probability, but it should never be mistaken for a judgment. Artificial intelligence can be an assistant referee. Never the referee.”')
   await expect(page.locator('#creditos').getByText(/Your technical insight into artificial intelligence.*Monograph acknowledgements/)).toBeVisible()
-  await page.getByRole('button', { name: 'Argentine law Constitución Nacional, Ley 25.326, CPPF and Ley 27.785' }).click()
   await expect(page.getByRole('link', { name: 'Official text: Art. 18 CN' })).toBeVisible()
   await expect(page.getByText('Amendment to the CPPF (Federal Code of Criminal Procedure)')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Official text: Ley 27.785' })).toBeVisible()
@@ -129,41 +111,3 @@ test('conserva Glosario al cambiar de idioma en una pantalla alta', async ({ pag
   await expect(page).toHaveURL(/\/en\/#glosario$/)
   await expect(page.getByRole('heading', { name: 'Glossary' })).toBeInViewport()
 })
-
-for (const width of [390, 1280]) {
-  test(`mantiene la balanza a la vista al cambiar el modo docente a ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 844 })
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('/')
-    const menu = page.getByRole('button', { name: 'Abrir menú' })
-    if (await menu.isVisible()) await menu.click()
-    await page.getByRole('link', { name: 'Balanza 3D' }).click()
-    await expect(page).toHaveURL(/#balanza$/)
-    const heading = page.getByRole('heading', { name: /La balanza del/ })
-    await expect(heading).toBeInViewport()
-
-    const teaching = page.getByRole('button', { name: 'Modo docente' })
-    for (const pressed of ['true', 'false']) {
-      await teaching.click()
-      await expect(teaching).toHaveAttribute('aria-pressed', pressed)
-      await expect(heading).toBeInViewport()
-      await expect(page).toHaveURL(/#balanza$/)
-    }
-
-    if (width === 390) {
-      const control = page.locator('#balanza button[aria-pressed]').first()
-      await page.evaluate(() => document.fonts.ready)
-      await control.evaluate((element) => element.scrollIntoView({ behavior: 'instant' }))
-      const top = await control.evaluate((element) => element.getBoundingClientRect().top)
-      await expect(heading).not.toBeInViewport()
-      for (const pressed of ['true', 'false']) {
-        await teaching.click()
-        await expect(teaching).toHaveAttribute('aria-pressed', pressed)
-        await expect(control).toBeInViewport()
-        await expect.poll(() => control.evaluate(
-          (element, previousTop) => Math.abs(element.getBoundingClientRect().top - previousTop), top,
-        )).toBeLessThan(2)
-      }
-    }
-  })
-}
